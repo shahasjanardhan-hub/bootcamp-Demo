@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vertical Systems — Full-stack AI systems for real-world outcomes</title>
+<meta name="description" content="Vertical Systems builds enterprise-grade AI systems: chatbots, voice assistants, full-stack AI apps, workflow automations and AI consulting. Book a strategy call." />
+<meta property="og:title" content="Vertical Systems — Full-stack AI systems for real-world outcomes" />
+<meta property="og:description" content="Enterprise-grade AI systems: chatbots, voice assistants, automations & consulting. Book a strategy call." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='100%' height='100%' fill='%23040b12'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2306b6d4' font-size='48' font-family='Verdana'>Vertical Systems</text></svg>" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#040810" />
+
+<!-- Inline SVG favicon -->
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23040b12'/><g fill='none' stroke='%2306b6d4' stroke-width='6'><path d='M25 60 L40 40 L60 60'/></g></svg>" />
+
+<style>
+/* ========== Tunables (top) ========== */
+:root{
+  --brand-name: "Vertical Systems";
+  --bg: #040810;               /* ink base */
+  --card: rgba(255,255,255,0.03);
+  --glass: rgba(255,255,255,0.04);
+  --accent-cyan: #06b6d4;      /* electric cyan */
+  --accent-mag: #ff2dd1;       /* magenta */
+  --muted: rgba(255,255,255,0.55);
+  --glass-border: rgba(255,255,255,0.06);
+  --radius-lg: 14px;
+  --gap: 24px;
+  --max-width: 1200px;
+  --nav-height: 72px;
+  --glass-blur: 8px;
+  --duration: 420ms;
+  --container-padding: 24px;
+  --card-elev: 8;
+  --grid-columns: 12;
+  --shadow: 0 6px 24px rgba(6, 182, 212, 0.06);
+}
+/* Darken for 'darker' theme (toggle will add data-theme="darker") */
+:root[data-theme="darker"]{
+  --bg:#000409;
+  --card: rgba(255,255,255,0.02);
+  --glass: rgba(255,255,255,0.02);
+  --glass-border: rgba(255,255,255,0.04);
+}
+
+/* ========== Global reset & typography ========== */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  background:linear-gradient(180deg,var(--bg),#02040a 120%);
+  color:#eef2ff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height:1.35;
+  -webkit-tap-highlight-color: transparent;
+  overflow-y:overlay;
+}
+
+/* Fluid type scale using clamp */
+:root{
+  --fs-xs: clamp(12px, 1.6vw, 13px);
+  --fs-sm: clamp(13px, 1.8vw, 15px);
+  --fs-md: clamp(16px, 2.2vw, 18px);
+  --fs-lg: clamp(20px, 3.2vw, 28px);
+  --fs-xl: clamp(28px, 5vw, 48px);
+  --lead: 1.3;
+}
+h1,h2,h3{margin:0 0 .4em}
+p{margin:0 0 1em;color:var(--muted)}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 var(--container-padding)}
+
+/* ========== Grid (flex based responsive 12-col illusion) ========== */
+.row{display:flex;flex-wrap:wrap;gap:var(--gap)}
+.col{flex:1 1 0%;min-width:0}
+.col-6{flex:0 0 calc(50% - var(--gap)/2)}
+.col-4{flex:0 0 calc(33.333% - var(--gap)/1.5)}
+.col-3{flex:0 0 calc(25% - var(--gap)/1.25)}
+@media (max-width:900px){ .col-6,.col-4,.col-3{flex:0 0 100%} }
+
+/* ========== Header & nav ========== */
+.header{
+  position:sticky;top:0;z-index:1200;height:var(--nav-height);
+  backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom:1px solid var(--glass-border); display:flex;align-items:center;
+}
+.header .container{display:flex;align-items:center;justify-content:space-between;height:var(--nav-height)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-mag));
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#001;box-shadow:0 6px 20px rgba(0,0,0,0.5)
+}
+.nav{display:flex;gap:18px;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-size:var(--fs-sm);padding:8px;border-radius:8px}
+.nav a:hover{color:#fff;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+.cta-primary{background:linear-gradient(90deg,var(--accent-cyan),var(--accent-mag));padding:10px 14px;border-radius:10px;color:#001;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.theme-toggle{background:transparent;border:1px solid var(--glass-border);padding:8px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+/* small nav collapse */
+.menu-toggle{display:none}
+@media (max-width:900px){ .nav{display:none} .menu-toggle{display:inline-flex} }
+
+/* scroll progress bar */
+#progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-mag));width:0;z-index:1400}
+
+/* ========== Hero ========== */
+.hero{padding:64px 0 36px;position:relative;overflow:visible}
+.hero-inner{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center}
+@media (max-width:1040px){ .hero-inner{grid-template-columns:1fr} .hero-right{order: -1} }
+.h-title{font-size:var(--fs-xl);line-height:1.02;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px;display:block}
+.h-sub{font-size:var(--fs-md);color:var(--muted);margin-bottom:18px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.small-trust{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:13px;color:var(--muted)}
+.trust-logo{width:84px;height:28px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+/* right panel canvas & card */
+.hero-right{position:relative;height:420px;min-height:300px;border-radius:var(--radius-lg);background:var(--card);border:1px solid var(--glass-border);backdrop-filter: blur(6px);padding:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-card{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-overlay{position:absolute;inset:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);pointer-events:none}
+
+/* subtle shimmer on hero heading - run only once */
+@keyframes shimmer {0%{background-position:-200% 0}100%{background-position:200% 0}}
+.h-title.shimmer{background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.34), rgba(255,255,255,0.06));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:400% 100%;animation:shimmer 2.2s linear 1}
+
+/* ========== Cards & services ========== */
+.section{padding:56px 0}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;padding:20px;border:1px solid var(--glass-border);box-shadow:0 8px 30px rgba(2,6,23,0.3);
+  transition:transform var(--duration) ease, box-shadow var(--duration) ease;
+}
+.card:hover{transform:translateY(-8px)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){ .service-grid{grid-template-columns:repeat(1,1fr)} }
+.service .icon{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;margin-bottom:12px;border:1px solid rgba(255,255,255,0.02)}
+.service:hover .icon{box-shadow:0 8px 28px rgba(6,182,212,0.08);transform:translateY(-6px) rotate(-1deg)}
+.service .title{font-weight:700;font-size:var(--fs-md)}
+.service .micro{color:var(--muted);font-size:var(--fs-sm)}
+
+/* neon edge on hover - pseudo */
+.service{position:relative;overflow:visible}
+.service::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;opacity:0;transition:opacity .25s}
+.service:hover::after{opacity:1;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-mag));filter:blur(8px);mix-blend-mode:screen;}
+
+/* accordion details */
+.details{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.03);color:var(--muted)}
+.service.open .details{display:block}
+
+/* ========== Carousel (case studies) ========== */
+.carousel{position:relative;overflow:hidden}
+.carousel-track{display:flex;gap:14px;transition:transform 520ms cubic-bezier(.2,.9,.2,1)}
+.case{min-width:320px;max-width:460px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border)}
+.carousel-controls{position:absolute;inset:auto 18px 18px 18px;display:flex;justify-content:space-between;z-index:40}
+
+/* timeline */
+.timeline{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.step{flex:1;text-align:center;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--glass-border);cursor:pointer}
+.connector{height:6px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-mag));border-radius:6px;flex:1;transform-origin:left}
+
+/* ROI modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:1600}
+.modal{width:min(820px,92vw);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:22px;border:1px solid var(--glass-border)}
+.field{display:flex;flex-direction:column;margin-bottom:12px}
+.field label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff}
+
+/* testimonials */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){ .test-grid{grid-template-columns:1fr} }
+.test-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border)}
+.signature{font-family: "Segoe Script", "Brush Script MT", cursive;color:var(--accent-cyan);font-size:14px;display:block;margin-top:12px}
+
+/* pricing */
+.plans{display:flex;gap:16px}
+@media (max-width:900px){ .plans{flex-direction:column} }
+.plan{flex:1;padding:18px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02))}
+.plan .price{font-weight:800;font-size:22px;margin-top:6px}
+
+/* footer */
+.footer{padding:36px 0;border-top:1px solid var(--glass-border);margin-top:28px}
+.footer-columns{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media (max-width:900px){ .footer-columns{grid-template-columns:repeat(1,1fr)} }
+.footer a{color:var(--muted);text-decoration:none;font-size:13px}
+
+/* utilities & micro-interactions */
+.kbd{border-radius:6px;padding:6px 8px;background:rgba(255,255,255,0.02);font-weight:700;font-size:12px;color:var(--muted)}
+.magnetic{will-change:transform}
+.tooltip{position:absolute;background:#03111a;padding:6px 8px;border-radius:6px;font-size:12px;color:var(--muted);border:1px solid rgba(255,255,255,0.04);pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity 150ms ease,transform 150ms ease}
+.show{opacity:1;transform:translateY(0)}
+
+/* cursor glow */
+.cursor-glow{position:fixed;left:0;top:0;width:200px;height:200px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;filter:blur(36px);z-index:1001;transform:translate(-50%,-50%);transition:opacity .12s linear;opacity:0}
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* focus outlines for accessibility */
+a:focus,button:focus,input:focus{outline:3px solid rgba(6,182,212,0.14);outline-offset:3px}
+
+/* small helpers */
+.center{display:flex;align-items:center;justify-content:center}
+.mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace}
+.small{font-size:12px;color:var(--muted)}
+.sep{height:1px;background:rgba(255,255,255,0.02);margin:20px 0;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Sticky header -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="brand" role="banner">
+      <div class="logo" aria-hidden="true">VS</div>
+      <div>
+        <div style="font-weight:800;font-size:14px">Vertical Systems</div>
+        <div style="font-size:12px;color:var(--muted)">Full-stack AI systems</div>
+      </div>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="#hero">Home</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <button class="theme-toggle" id="themeToggle" aria-pressed="false" title="Toggle theme">Theme</button>
+      <button class="cta-primary" id="bookBtn">Book a Strategy Call</button>
+    </nav>
+
+    <button class="menu-toggle kbd" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </div>
+</header>
+
+<!-- Simple mobile menu -->
+<nav id="mobileMenu" style="display:none;position:fixed;inset:var(--nav-height) 0 0 0;background:linear-gradient(180deg,rgba(0,0,0,0.7),rgba(0,0,0,0.75));backdrop-filter:blur(6px);padding:20px;z-index:1400">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <a href="#capabilities">Capabilities</a>
+    <a href="#cases">Case Studies</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<main>
+  <section id="hero" class="hero" role="region" aria-label="Hero section">
+    <div class="container hero-inner">
+      <div>
+        <h1 class="h-title" id="heroTitle">Full-stack AI systems for real-world outcomes</h1>
+        <p class="h-sub">We design, build and operate custom AI systems — chatbots, voice assistants, workflow automations and full-stack apps that cut costs, lift revenue and unlock new products.</p>
+        <div class="hero-ctas" role="group" aria-label="Primary actions">
+          <button class="cta-primary magnetic" id="bookPrimary">Book a Strategy Call</button>
+          <button class="kbd" id="seeCases">See Case Studies</button>
+          <button class="kbd" id="estimateBtn" title="Estimate ROI">Estimate ROI</button>
+        </div>
+        <div class="small-trust" aria-hidden="true">
+          <div class="small">Trusted by</div>
+          <div class="trust-logo">Acme</div>
+          <div class="trust-logo">FinCo</div>
+          <div class="trust-logo">HealthX</div>
+        </div>
+        <div style="margin-top:18px" class="small">Why us: <span style="font-weight:700">Time-to-value</span> · <span style="font-weight:700">Security posture</span> · <span style="font-weight:700">Measurable outcomes</span></div>
+      </div>
+
+      <div class="hero-right" aria-hidden="false">
+        <div class="hero-card">
+          <!-- Canvas node map -->
+          <canvas id="heroCanvas" style="width:100%;height:100%;display:block;border-radius:12px"></canvas>
+          <div class="hero-overlay" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities" class="section" role="region" aria-label="Capabilities">
+    <div class="container">
+      <h2 style="font-size:20px;margin-bottom:10px">Capabilities</h2>
+      <p class="small" style="margin-bottom:18px">Services we deliver: from pilot to enterprise integration.</p>
+
+      <div class="service-grid">
+        <!-- Service card template repeated -->
+        <article class="card service" data-service="AI Systems" tabindex="0" aria-expanded="false">
+          <div class="icon" aria-hidden="true">
+            <!-- node icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="white" stroke-opacity="0.9" stroke-width="1.5"/></svg>
+          </div>
+          <div class="title">AI Systems</div>
+          <div class="micro">Custom pipelines, model ops, fine-tuning & inference at scale.</div>
+          <div class="details">
+            <ul>
+              <li>Architecture diagrams & component-level design (scalable)</li>
+              <li>Data pipeline & MLOps: training → validation → deployment</li>
+              <li>Security: SOC-ready integration & RBAC</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service" data-service="Full-stack Apps" tabindex="0" aria-expanded="false">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="title">Full-stack AI Applications</div>
+          <div class="micro">End-to-end web & mobile apps with embedded AI services</div>
+          <div class="details">
+            <ul>
+              <li>React/Next.js frontends & cloud-native backends</li>
+              <li>Secure APIs, monitoring & CI/CD pipelines</li>
+              <li>Live data connectors & role-based experiences</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service" data-service="Voice Assistants" tabindex="0" aria-expanded="false">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3v10" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="title">AI Voice Assistants</div>
+          <div class="micro">Natural voice UX for customer support & field ops</div>
+          <div class="details">
+            <ul>
+              <li>Multi-lingual voice orchestration and transcription</li>
+              <li>Vendor-agnostic speech engines & call routing</li>
+              <li>Latency & QoS tuned for contact centers</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service" data-service="Chatbots" tabindex="0" aria-expanded="false">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 7h16v8H8l-4 4z" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="title">AI Chatbots</div>
+          <div class="micro">Context-aware assistants integrated into web and mobile</div>
+          <div class="details">
+            <ul>
+              <li>Context management, memory & escalation flows</li>
+              <li>Integrations with CRM and knowledge bases</li>
+              <li>Analytics: intent, funnels & handoff metrics</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service" data-service="Workflow Automations" tabindex="0" aria-expanded="false">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M6 6h12v12H6z" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="title">Workflow Automations</div>
+          <div class="micro">Automate repetitive tasks and approvals with AI triggers</div>
+          <div class="details">
+            <ul>
+              <li>Event-driven automations & low-latency webhooks</li>
+              <li>Policy-driven approvals and audit logs</li>
+              <li>Cost-optimized scheduling and throttling</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card service" data-service="AI Consulting" tabindex="0" aria-expanded="false">
+          <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7H9l3-7z" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div class="title">AI Consulting & Training</div>
+          <div class="micro">Strategy, data readiness, ML governance and upskilling</div>
+          <div class="details">
+            <ul>
+              <li>Roadmaps: pilot → production → scale</li>
+              <li>Workshops & tailored training for engineering and ops</li>
+              <li>Governance: explainability & risk frameworks</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES (carousel) -->
+  <section id="cases" class="section" role="region" aria-label="Case studies">
+    <div class="container">
+      <h2 style="font-size:20px;margin-bottom:6px">Outcomes / Case Studies</h2>
+      <p class="small">Selected measurable outcomes from recent engagements</p>
+      <div class="sep"></div>
+
+      <div class="carousel card" aria-roledescription="carousel" aria-label="Case studies carousel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div class="small">Real results from real deployments</div>
+          <div>
+            <button class="kbd" id="prevCase" aria-label="Previous case">◀</button>
+            <button class="kbd" id="nextCase" aria-label="Next case">▶</button>
+          </div>
+        </div>
+
+        <div id="carouselTrack" class="carousel-track" aria-live="polite">
+          <article class="case" role="group" aria-label="Case 1">
+            <h3 style="font-size:16px">Contact Center AI</h3>
+            <p class="small">Problem: High support handle time — Solution: AI-enabled routing + chatbot escalation — <strong>Result:</strong> ↓ 65% handle time</p>
+            <div style="margin-top:10px"><span class="kbd">KPI</span> <span class="mono small">↓ 65% handle time</span></div>
+          </article>
+
+          <article class="case" role="group" aria-label="Case 2">
+            <h3 style="font-size:16px">Claims Processing</h3>
+            <p class="small">Problem: Manual reviews created backlog — Solution: Document AI pipeline — <strong>Result:</strong> 4x throughput</p>
+            <div style="margin-top:10px"><span class="kbd">KPI</span> <span class="mono small">×4 throughput</span></div>
+          </article>
+
+          <article class="case" role="group" aria-label="Case 3">
+            <h3 style="font-size:16px">Sales Assist Bot</h3>
+            <p class="small">Problem: Slow lead triage — Solution: Bot + CRM integration — <strong>Result:</strong> 28% lift in SQLs</p>
+            <div style="margin-top:10px"><span class="kbd">KPI</span> <span class="mono small">+28% SQLs</span></div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS timeline -->
+  <section id="process" class="section" role="region" aria-label="Our process">
+    <div class="container">
+      <h2 style="font-size:20px;margin-bottom:8px">Process</h2>
+      <p class="small">A pragmatic 5-step process to move from idea to production</p>
+      <div class="sep"></div>
+
+      <div class="timeline">
+        <div class="step" data-step="Discover" tabindex="0" role="button" aria-pressed="false">
+          <strong>Discover</strong><div class="small">Assess & prioritize</div>
+        </div>
+        <div class="connector" aria-hidden="true"></div>
+        <div class="step" data-step="Design" tabindex="0" role="button" aria-pressed="false">
+          <strong>Design</strong><div class="small">Prototype & UX</div>
+        </div>
+        <div class="connector" aria-hidden="true"></div>
+        <div class="step" data-step="Build" tabindex="0" role="button" aria-pressed="false">
+          <strong>Build</strong><div class="small">MVP engineering</div>
+        </div>
+        <div class="connector" aria-hidden="true"></div>
+        <div class="step" data-step="Deploy" tabindex="0" role="button" aria-pressed="false">
+          <strong>Deploy</strong><div class="small">Secure launch</div>
+        </div>
+        <div class="connector" aria-hidden="true"></div>
+        <div class="step" data-step="Iterate" tabindex="0" role="button" aria-pressed="false">
+          <strong>Iterate</strong><div class="small">Measure & scale</div>
+        </div>
+      </div>
+
+      <div id="processDetail" style="margin-top:18px" class="card">
+        <strong>Click a step to view details</strong>
+        <p class="small" id="processText">We ground each engagement in ROI-focused metrics and auditability.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ROI estimator modal trigger (modal is created in JS) -->
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section" role="region" aria-label="Testimonials">
+    <div class="container">
+      <h2 style="font-size:20px;margin-bottom:6px">Testimonials</h2>
+      <p class="small">What our partners say</p>
+      <div class="sep"></div>
+      <div class="test-grid">
+        <div class="test-card">
+          <div style="font-weight:700">"Cut our response time in half — implementable and secure."</div>
+          <div class="small">— Priya Rao, VP Support</div>
+          <div class="signature">Priya Rao</div>
+        </div>
+        <div class="test-card">
+          <div style="font-weight:700">"Delivered a production-grade model in 8 weeks."</div>
+          <div class="small">— Daniel Kim, CTO</div>
+          <div class="signature">Daniel Kim</div>
+        </div>
+        <div class="test-card">
+          <div style="font-weight:700">"The pilot paid for itself in the first month."</div>
+          <div class="small">— Sarah Lee, Head of Ops</div>
+          <div class="signature">Sarah Lee</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section" role="region" aria-label="Pricing">
+    <div class="container">
+      <h2 style="font-size:20px;margin-bottom:6px">Pricing & Engagement Models</h2>
+      <p class="small">Flexible plans — Pilot to Enterprise</p>
+      <div class="sep"></div>
+
+      <div class="plans">
+        <div class="plan card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Starter</div>
+              <div class="small">For teams testing a concept</div>
+            </div>
+            <div class="price">₹1.5L+</div>
+          </div>
+          <div class="small" style="margin-top:8px">Includes: 4-week pilot, prototype, & handover</div>
+          <details class="small" style="margin-top:12px">
+            <summary style="cursor:pointer">What's included</summary>
+            <ul style="margin-top:6px">
+              <li>Prototype & evaluation metrics</li><li>Ops checklist</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="plan card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Growth</div>
+              <div class="small">Ready for production & scale</div>
+            </div>
+            <div class="price">₹6L+</div>
+          </div>
+          <div class="small" style="margin-top:8px">Includes: MVP build, integrations & SRE</div>
+          <details class="small" style="margin-top:12px">
+            <summary style="cursor:pointer">What's included</summary>
+            <ul style="margin-top:6px">
+              <li>Complete app & AI deployment</li><li>Monitoring & support</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="plan card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Enterprise</div>
+              <div class="small">Custom SLAs & compliance</div>
+            </div>
+            <div class="price">Custom</div>
+          </div>
+          <div class="small" style="margin-top:8px">Includes: Security review, integrations & dedicated team</div>
+          <details class="small" style="margin-top:12px">
+            <summary style="cursor:pointer">What's included</summary>
+            <ul style="margin-top:6px">
+              <li>Dedicated engineers & architects</li><li>SOC2-ready deliverables</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="small">Have a specific need? <button id="contactSales" class="kbd">Contact Sales</button></div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="section" role="region" aria-label="Call to action" style="padding:36px 0;background:linear-gradient(90deg, rgba(6,182,212,0.06), rgba(255,45,209,0.04));border-top:1px solid var(--glass-border)">
+    <div class="container center">
+      <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px">
+        <div>
+          <h3 style="font-size:18px;margin:0">Ready to unlock AI-driven outcomes?</h3>
+          <p class="small" style="margin:0">Book a call or download our one-pager to get started.</p>
+        </div>
+        <div style="display:flex;gap:12px">
+          <button class="cta-primary magnetic" id="bookBand">Book Call</button>
+          <button class="kbd" id="downloadOnePager">Download One-Pager</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo" id="contact">
+    <div class="container footer-columns">
+      <div>
+        <div style="font-weight:800">Vertical Systems</div>
+        <div class="small">Full-stack AI systems for real-world outcomes</div>
+      </div>
+
+      <div>
+        <div style="font-weight:700">Services</div>
+        <div class="small"><a href="#capabilities">AI Systems</a><br><a href="#capabilities">Chatbots</a></div>
+      </div>
+
+      <div>
+        <div style="font-weight:700">Resources</div>
+        <div class="small"><a href="#cases">Case Studies</a><br><a href="#pricing">Pricing</a></div>
+      </div>
+
+      <div>
+        <div style="font-weight:700">Legal</div>
+        <div class="small"><a href="#">Privacy</a><br><a href="#">Terms</a></div>
+      </div>
+
+      <div>
+        <div style="font-weight:700">Contact</div>
+        <div class="small">hello@vertical.systems<br>123 Innovation Rd, City</div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <!-- social SVG icons -->
+          <a href="#" aria-label="Twitter" title="Twitter" style="display:inline-block"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6.5c-.6.3-1.3.5-2 .6.7-.4 1.3-1 1.6-1.8-.6.4-1.4.7-2.2.9C16.7 5 15.6 4.5 14.3 4.5c-2 0-3.6 1.6-3.6 3.6 0 .3 0 .6.1.9-3-.1-5.6-1.6-7.3-3.9-.3.6-.4 1.3-.4 2 0 1.2.6 2.3 1.6 2.9-.5 0-1-.2-1.4-.4v.1c0 1.9 1.3 3.4 3 3.8-.3.1-.7.1-1 .1-.3 0-.6 0-.8-.1.6 1.8 2.3 3.2 4.4 3.2-1.6 1.3-3.6 2.1-5.8 2.1-.4 0-.8 0-1.2-.1 2.2 1.4 4.7 2.2 7.4 2.2 8.8 0 13.6-7.3 13.6-13.6v-.6c.9-.6 1.6-1.4 2.2-2.4-.8.4-1.6.6-2.5.7z" fill="white" fill-opacity="0.9"/></svg></a>
+          <a href="#" aria-label="LinkedIn" title="LinkedIn" style="display:inline-block"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4.5C4 5.9 2.9 7 1.5 7S-1 5.9-1 4.5 0.1 2 1.5 2 4 3.1 4 4.5zM0 8.5h3V22H0zM7.5 8.5h2.8v1.8h.1c.4-.8 1.6-1.8 3.4-1.8 3.6 0 4.1 2.4 4.1 5.5V22h-3v-6.2c0-1.5 0-3.4-2.1-3.4-2.1 0-2.4 1.6-2.4 3.3V22h-3z" transform="translate(6 1)" fill="white" fill-opacity="0.9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- Modal skeleton: appended by JS when needed -->
+
+<!-- Inline JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"Vertical Systems",
+  "url":"https://vertical.systems",
+  "logo":"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='%23040b12'/><text x='50%' y='50%' fill='%2306b6d4' alignment-baseline='middle' text-anchor='middle' font-size='40'>VS</text></svg>",
+  "sameAs":["https://twitter.com/","https://www.linkedin.com/"],
+  "contactPoint":[{"@type":"ContactPoint","email":"hello@vertical.systems","contactType":"sales","areaServed":"IN"}]
+}
+</script>
+
+<script>
+/* ========== JS Constants & Init ========== */
+/* Tunables at top for quick customization */
+const CONFIG = {
+  brand: "Vertical Systems",
+  accentCyan: "#06b6d4",
+  accentMag: "#ff2dd1",
+  reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  heroCanvasFPS: 30,
+  heroNodes: 18,
+  heroNodeColor: "rgba(6,182,212,0.9)",
+  roiReductionPct: 0.65, // assumption for savings (65% reduction)
+  breakpoints: {md: 900}
+};
+
+/* Helper: throttle */
+function throttle(fn, wait=100){let last=0;return function(...args){const now=Date.now();if(now-last>=wait){last=now;fn.apply(this,args)}}}
+
+/* Small DOM helpers */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+/* ========== Init sequence ========== */
+document.addEventListener('DOMContentLoaded',()=> {
+  initProgress();
+  initCursorGlow();
+  initThemeToggle();
+  initHeroCanvas();
+  initReveal();
+  initServicesAccordion();
+  initCarousel();
+  initTimeline();
+  initMagneticButtons();
+  initCommandPalette();
+  initROI();
+  initKeyboardShortcuts();
+  initMobileMenu();
+  heroTitleShimmerOnce();
+});
+
+/* ========== Scroll progress bar ========= */
+function initProgress(){
+  const progress = $('#progress');
+  const update = throttle(()=> {
+    const h = document.documentElement;
+    const percent = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = Math.max(3, percent) + '%';
+  }, 40);
+  document.addEventListener('scroll', update, {passive:true});
+  update();
+}
+
+/* ========== Cursor glow & follow ========= */
+function initCursorGlow(){
+  const glow = $('#cursorGlow');
+  if(CONFIG.reducedMotion) { glow.style.display = 'none'; return; }
+  document.addEventListener('mousemove', throttle((e)=> {
+    glow.style.opacity = '1';
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+    glow.style.background = `radial-gradient(circle at center, ${CONFIG.accentCyan}33 0%, transparent 40%)`;
+  }, 12));
+  document.addEventListener('mouseleave', ()=> glow.style.opacity = '0');
+}
+
+/* ========== Theme Toggle ========== */
+function initThemeToggle(){
+  const btn = $('#themeToggle');
+  btn.addEventListener('click', ()=>{
+    const theme = document.documentElement.getAttribute('data-theme') === 'darker' ? '' : 'darker';
+    document.documentElement.setAttribute('data-theme', theme);
+    btn.setAttribute('aria-pressed', theme === 'darker');
+  });
+}
+
+/* ========== Hero Canvas (node network) ========== */
+function initHeroCanvas(){
+  const canvas = document.getElementById('heroCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d', {alpha:true});
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.floor(rect.width * dpr);
+    canvas.height = Math.floor(rect.height * dpr);
+    canvas.style.width = rect.width + "px";
+    canvas.style.height = rect.height + "px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener('resize', throttle(resize,100));
+
+  // create nodes
+  const nodes = Array.from({length: CONFIG.heroNodes}).map((_,i)=>{
+    return {
+      x: Math.random()*canvas.width/dpr,
+      y: Math.random()*canvas.height/dpr,
+      vx: (Math.random()-0.5)*0.6,
+      vy: (Math.random()-0.5)*0.6,
+      r: 4 + Math.random()*6,
+      pulse: Math.random()*Math.PI*2
+    }
+  });
+
+  let animId=null, last=0, fpsInterval=1000/CONFIG.heroCanvasFPS;
+  function step(ts){
+    if(CONFIG.reducedMotion){ drawStatic(); return; }
+    animId = requestAnimationFrame(step);
+    if(ts - last < fpsInterval) return;
+    last = ts;
+    const w = canvas.width/dpr, h = canvas.height/dpr;
+    ctx.clearRect(0,0,w,h);
+
+    // move nodes
+    nodes.forEach(n=>{
+      n.x += n.vx; n.y += n.vy;
+      if(n.x < 8 || n.x > w-8) n.vx *= -1;
+      if(n.y < 8 || n.y > h-8) n.vy *= -1;
+      n.pulse += 0.08;
+    });
+
+    // draw connections
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i], b=nodes[j];
+        const dx = a.x-b.x, dy = a.y-b.y;
+        const dist2 = dx*dx+dy*dy;
+        if(dist2 < (w*h)*0.02){
+          const alpha = Math.max(0, 0.18 - dist2*0.000002);
+          ctx.strokeStyle = `rgba(6,182,212,${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+
+    // draw nodes
+    nodes.forEach(n=>{
+      const p = Math.abs(Math.sin(n.pulse))*0.6+0.4;
+      const grad = ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r*2);
+      grad.addColorStop(0, `rgba(6,182,212,${0.9*p})`);
+      grad.addColorStop(1, `rgba(6,182,212,${0.02*p})`);
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r*p, 0, Math.PI*2); ctx.fill();
+    });
+  }
+
+  function drawStatic(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = 'rgba(6,182,212,0.06)';
+    ctx.fillRect(0,0,canvas.width/dpr,canvas.height/dpr);
+  }
+
+  step(0);
+}
+
+/* ========== Intersection Reveal (fade/slide) ========== */
+function initReveal(){
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      const el = e.target;
+      if(e.isIntersecting){
+        el.classList.add('reveal');
+        observer.unobserve(el);
+      }
+    });
+  }, {threshold:0.08});
+  // apply to many sections and cards
+  const targets = document.querySelectorAll('.section, .card, .hero-right, .case, .test-card, .plan, .service');
+  targets.forEach(t=>{
+    t.style.opacity = 0;
+    t.style.transform = 'translateY(12px)';
+    t.style.transition = `opacity ${CONFIG.duration}ms ease, transform ${CONFIG.duration}ms cubic-bezier(.2,.9,.2,1)`;
+    observer.observe(t);
+  });
+  document.addEventListener('scroll', throttle(()=>{},200));
+  // show when class added
+  const style = document.createElement('style'); style.innerHTML = `.reveal{opacity:1!important;transform:none!important}`;
+  document.head.appendChild(style);
+}
+
+/* ========== Services Accordion ========== */
+function initServicesAccordion(){
+  $$('.service').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      // toggle
+      const open = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', String(open));
+    });
+    card.addEventListener('keydown', (e)=> {
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+  });
+}
+
+/* ========== Carousel ========== */
+function initCarousel(){
+  const track = $('#carouselTrack');
+  const items = Array.from(track.children);
+  let idx = 0;
+  const update = ()=> {
+    const width = items[0].getBoundingClientRect().width + 14;
+    track.style.transform = `translateX(${ - idx * width }px)`;
+  }
+  $('#prevCase').addEventListener('click', ()=> { idx = Math.max(0, idx-1); update(); });
+  $('#nextCase').addEventListener('click', ()=> { idx = Math.min(items.length-1, idx+1); update(); });
+
+  // swipe
+  let startX=null;
+  track.addEventListener('touchstart', (e)=> startX = e.touches[0].clientX);
+  track.addEventListener('touchend', (e)=> {
+    if(startX===null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if(dx > 40) idx = Math.max(0, idx-1);
+    else if(dx < -40) idx = Math.min(items.length-1, idx+1);
+    startX = null; update();
+  });
+  window.addEventListener('resize', throttle(update,120));
+  update();
+}
+
+/* ========== Timeline click detail ========== */
+function initTimeline(){
+  $$('.step').forEach(step=>{
+    step.addEventListener('click', ()=> {
+      const text = {
+        'Discover':'Workshops, data readiness and prioritization. We validate value via metrics.',
+        'Design':'Rapid prototypes, UX, and API contracts with measurable KPIs.',
+        'Build':'Engineering sprints, infra-as-code and test-driven delivery.',
+        'Deploy':'Secure production rollout, monitoring, and cost tuning.',
+        'Iterate':'Measure outcomes, tune models and scale with SLOs.'
+      }[step.dataset.step] || 'Details coming soon.';
+      $('#processText').textContent = text;
+      // highlight
+      $$('.step').forEach(s=>s.style.boxShadow='none');
+      step.style.boxShadow = '0 10px 30px rgba(0,0,0,0.45)';
+    });
+  });
+}
+
+/* ========== Magnetic buttons ========= */
+function initMagneticButtons(){
+  if(CONFIG.reducedMotion) return;
+  const magnets = $$('.magnetic');
+  magnets.forEach(btn=>{
+    btn.addEventListener('mousemove', (e)=>{
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) - rect.width/2;
+      const dy = (e.clientY - rect.top) - rect.height/2;
+      btn.style.transform = `translate(${dx*0.08}px, ${dy*0.08}px) scale(1.02)`;
+    });
+    btn.addEventListener('mouseleave', ()=> btn.style.transform = '');
+  });
+}
+
+/* ========== Command palette (Cmd/Ctrl+K) ========== */
+function initCommandPalette(){
+  let palette;
+  function openPalette(){
+    if(!palette){
+      palette = document.createElement('div');
+      palette.setAttribute('role','dialog');
+      palette.style.position='fixed'; palette.style.top='14%'; palette.style.left='50%'; palette.style.transform='translateX(-50%)';
+      palette.style.width='min(720px,92vw)'; palette.style.background='linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))';
+      palette.style.border='1px solid var(--glass-border)'; palette.style.borderRadius='12px'; palette.style.padding='12px';
+      palette.innerHTML = `<input id="paletteInput" aria-label="Command palette" placeholder="Jump to — Services, Cases, Pricing..." style="width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#fff;font-size:14px">`;
+      document.body.appendChild(palette);
+      setTimeout(()=>document.getElementById('paletteInput').focus(),20);
+      palette.addEventListener('keydown', (e)=> {
+        if(e.key==='Escape') close();
+        if(e.key==='Enter') {
+          const v = document.getElementById('paletteInput').value.toLowerCase();
+          if(v.includes('service')) location.href='#capabilities';
+          else if(v.includes('case')) location.href='#cases';
+          else if(v.includes('pricing')) location.href='#pricing';
+          else if(v.includes('process')) location.href='#process';
+          close();
+        }
+      });
+    } else {
+      palette.style.display='block';
+      setTimeout(()=>document.getElementById('paletteInput').focus(),20);
+    }
+    function close(){ if(palette) palette.style.display='none'; }
+    window.closePalette = close;
+  }
+  window.addEventListener('keydown', (e)=> {
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openPalette(); }
+    if(e.key==='Escape' && window.closePalette) window.closePalette();
+  });
+}
+
+/* ========== ROI Estimator Modal ========= */
+function initROI(){
+  const btn = $('#estimateBtn');
+  btn.addEventListener('click', ()=> openROI());
+  $('#downloadOnePager').addEventListener('click', ()=> { alert('One-pager download (placeholder)'); });
+
+  function openROI(){
+    // create modal
+    const backdrop = document.createElement('div');
+    backdrop.className='modal-backdrop';
+    backdrop.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Estimate ROI">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong>Estimate ROI</strong><button id="closeModal" class="kbd">✕</button>
+      </div>
+      <div class="field"><label>Monthly request volume</label><input id="roiVolume" type="number" min="0" value="6000" /></div>
+      <div class="field"><label>Avg handle time (minutes)</label><input id="roiTime" type="number" min="0" value="8" /></div>
+      <div class="field"><label>Avg hourly cost (₹)</label><input id="roiCost" type="number" min="0" value="250" /></div>
+      <div style="display:flex;gap:12px;align-items:center"><button id="calcROI" class="cta-primary">Compute Savings</button><div id="roiResult" class="small mono">—</div></div>
+    </div>`;
+    document.body.appendChild(backdrop);
+
+    // focus trap basic
+    const focusable = backdrop.querySelectorAll('input,button');
+    const first = focusable[0], last = focusable[focusable.length-1];
+    backdrop.addEventListener('keydown', (e)=> {
+      if(e.key === 'Tab'){
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+      if(e.key==='Escape'){ close(); }
+    });
+    backdrop.querySelector('#closeModal').addEventListener('click', close);
+    backdrop.addEventListener('click', (e)=> { if(e.target === backdrop) close(); });
+
+    // compute
+    backdrop.querySelector('#calcROI').addEventListener('click', ()=>{
+      const vol = Number(backdrop.querySelector('#roiVolume').value) || 0;
+      const minutes = Number(backdrop.querySelector('#roiTime').value) || 0;
+      const hourly = Number(backdrop.querySelector('#roiCost').value) || 0;
+      const currentCost = vol * (minutes/60) * hourly;
+      const reducedCost = currentCost * (1 - CONFIG.roiReductionPct);
+      const savings = currentCost - reducedCost;
+      animateCounter(backdrop.querySelector('#roiResult'), Math.round(savings));
+    });
+
+    function close(){ backdrop.remove(); }
+  }
+
+  // simple counter animation
+  function animateCounter(el, to){
+    const start = 0; const dur = 900; const startTime = performance.now();
+    function tick(now){
+      const t = Math.min(1,(now - startTime)/dur);
+      const v = Math.floor(start + (to - start) * easeOutCubic(t));
+      el.textContent = `Estimated monthly savings: ₹${v.toLocaleString()}`;
+      if(t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function easeOutCubic(t){ return (--t)*t*t+1; }
+}
+
+/* ========== Hero title shimmer once ========= */
+function heroTitleShimmerOnce(){
+  const h = document.getElementById('heroTitle');
+  if(!h) return;
+  h.classList.add('shimmer');
+  setTimeout(()=> h.classList.remove('shimmer'), 2400);
+}
+
+/* ========== Keyboard shortcuts & focus helpers ========== */
+function initKeyboardShortcuts(){
+  $('#bookPrimary').addEventListener('click', ()=> alert('Open booking modal / Calendly (placeholder)'));
+  $('#seeCases').addEventListener('click', ()=> location.href='#cases');
+  $('#bookBand').addEventListener('click', ()=> alert('Book call (placeholder)'));
+  $('#contactSales').addEventListener('click', ()=> alert('Contact Sales — form placeholder'));
+  $('#bookBtn').addEventListener('click', ()=> alert('Book a Strategy Call — placeholder'));
+
+  // scroll-to-top floating button
+  const topBtn = document.createElement('button');
+  topBtn.className='kbd'; topBtn.style.position='fixed'; topBtn.style.right='18px'; topBtn.style.bottom='18px';
+  topBtn.setAttribute('aria-label','Scroll to top'); topBtn.innerHTML = '↑';
+  document.body.appendChild(topBtn);
+  topBtn.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+}
+
+/* ========== Mobile menu toggle ========= */
+function initMobileMenu(){
+  const menuBtn = $('#menuBtn');
+  const mobileMenu = $('#mobileMenu');
+  menuBtn.addEventListener('click', ()=> {
+    const open = mobileMenu.style.display !== 'none';
+    mobileMenu.style.display = open ? 'none' : 'block';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+  });
+}
+
+/* ========== Small utilities ========== */
+// Simple keyboard nav for anchor smooth scrolling
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=> {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}) }
+  });
+});
+
+/* ========== Accessibility notice: prefer-reduced-motion ======== */
+if(CONFIG.reducedMotion){
+  document.documentElement.setAttribute('data-reduced-motion','true');
+}
+</script>
+
+<!-- ========== Customization Guide & TODO list (comment block) ========== -->
+<!--
+CUSTOMIZATION GUIDE
+-------------------
+Top-level quick edits:
+- Change agency name: edit CONFIG.brand (JS) and the header text content.
+- Colors: edit CSS variables --accent-cyan and --accent-mag in the <style> :root block.
+- Type scale: adjust --fs-xs --fs-sm --fs-md --fs-lg --fs-xl variables.
+- Services & case studies: edit HTML sections with id="capabilities" and id="cases".
+- ROI math: modify CONFIG.roiReductionPct in the JS (default 0.65 = 65% reduction assumption).
+- Favicon: replace data URL in the <link rel="icon"> tag.
+
+Structure:
+- Single-file HTML (inline CSS & JS). To integrate with a CMS, convert sections (capabilities, cases, testimonials) to partial templates and replace static HTML with CMS-driven data.
+
+TUNABLE CONSTANTS (in JS):
+- heroNodes (CONFIG.heroNodes): number of nodes in hero canvas
+- heroCanvasFPS: lower for battery savings
+- reducedMotion: auto-detected; set to true to disable animations.
+
+Accessibility & SEO:
+- Title, meta desc, Open Graph are at top; update for each deployment.
+- JSON-LD Organization present; add detailed case study schema if needed.
+
+TODO (integration, production checklist)
+- Hook booking CTA to Calendly/HubSpot (bookPrimary, bookBtn, bookBand).
+- Replace placeholder logos with real SVGs.
+- Add server-side contact form / CAPTCHA & mailer (SendGrid/SES).
+- Add analytics events: GA4, GTM, conversion events for "Book call", "Estimate ROI".
+- Add proper sitemap.xml & robots.txt on server.
+- Replace inline sample content with real copy and case-study figures.
+- Implement form backend (POST endpoint) and webhooks to CRM.
+- Add A/B testing experiments (CTA copy, hero variants).
+
+Performance & Production:
+- Consider extracting critical CSS and serve the rest async in production builds.
+- Pre-render static sections and serve via CDN (Vercel/Netlify).
+- For heavy animation, lazy-init hero canvas only when in viewport.
+
+NOTES:
+- All icons are inline SVG; replace or expand as needed.
+- No external fonts used; to use custom fonts, include a self-hosted @font-face block and adjust font-family choices.
+- Prefers-reduced-motion respected: user with reduced-motion will see static fallback.
+
+END OF FILE
+-->
+</body>
+</html>
